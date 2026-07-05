@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+:root {
+  --cyan: #22d3ee;
+  --violet: #a78bfa;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: #04050e;
+  color: #e8edfb;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* ScrollControls owns scrolling */
+}
+::selection { background: var(--cyan); color: #04121a; }
+
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+.gradient-text {
+  background: linear-gradient(100deg, #22d3ee 5%, #7dd3fc 45%, #a78bfa 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- glass panels ---------- */
+.glass {
+  background: linear-gradient(170deg, rgba(16, 20, 44, 0.72), rgba(8, 10, 26, 0.72));
+  border: 1px solid rgba(148, 163, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---------- buttons ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  background: linear-gradient(100deg, #22d3ee, #38bdf8);
+  color: #04121a;
+  box-shadow: 0 4px 24px rgba(34, 211, 238, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(34, 211, 238, 0.35); }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: #e8edfb;
+  transition: transform 0.2s, background 0.2s;
+}
+.btn-ghost:hover { background: rgba(34, 211, 238, 0.1); transform: translateY(-2px); }
+
+/* ---------- letter-by-letter reveal ---------- */
+.ltr {
+  display: inline-block;
+  opacity: 0;
+  animation: ltrIn 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  white-space: pre;
+}
+@keyframes ltrIn {
+  from { opacity: 0; transform: translateY(26px) rotate(4deg); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.ltr-badge, .hero-sub {
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards;
+}
+.ltr-badge { animation-delay: 0.1s; }
+.hero-sub { animation-delay: 1.3s; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- scroll reveal ---------- */
+.rv { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.rv.vis { opacity: 1; transform: none; }
+
+/* ---------- scroll hint ---------- */
+.scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(var(--cyan), transparent);
+  animation: drip 1.8s ease-in-out infinite;
+}
+@keyframes drip {
+  0% { transform: scaleY(0); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ---------- 3D tilt cards + hologram glare ---------- */
+.tilt-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.3s, box-shadow 0.3s;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-card:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 36px rgba(34, 211, 238, 0.08);
+}
+.glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(34, 211, 238, 0.09), transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tilt-card:hover .glare { opacity: 1; }
+.holo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+  animation: pulse 2.4s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ---------- 3D constellation node labels (drei Html) ---------- */
+.nlabel span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: #cbd5f0;
+  background: rgba(8, 10, 26, 0.75);
+  border: 1px solid rgba(148, 163, 255, 0.18);
+  border-radius: 7px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  cursor: default;
+  transition: color 0.2s, border-color 0.2s, text-shadow 0.2s, box-shadow 0.2s;
+  display: inline-block;
+  transform: translateZ(0);
+}
+.nlabel span:hover {
+  color: var(--c, var(--cyan));
+  border-color: var(--c, var(--cyan));
+  text-shadow: 0 0 14px var(--c, var(--cyan));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c, var(--cyan)) 30%, transparent);
+}
+
+/* ---------- loading screen ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #04050e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  transition: opacity 0.65s ease;
+}
+.loader.fade { opacity: 0; pointer-events: none; }
+.cube {
+  width: 54px;
+  height: 54px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin3d 2.6s linear infinite;
+}
+.cube i {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--cyan);
+  background: rgba(34, 211, 238, 0.05);
+  box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.2);
+}
+.cube i:nth-child(1) { transform: translateZ(27px); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(27px); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(27px); }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(27px); }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(27px); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(27px); }
+@keyframes spin3d {
+  from { transform: rotateX(-22deg) rotateY(0); }
+  to { transform: rotateX(-22deg) rotateY(360deg); }
+}
+.lbar {
+  width: 180px;
+  height: 2px;
+  background: rgba(148, 163, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.lbar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  box-shadow: 0 0 10px var(--cyan);
+  animation: load 2s cubic-bezier(0.3, 0.6, 0.4, 1) forwards;
+}
+@keyframes load { to { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ltr, .ltr-badge, .hero-sub { animation-duration: 0.01s; }
+  .rv { transition: none; opacity: 1; transform: none; }
+  .cube { animation-duration: 8s; }
+}
