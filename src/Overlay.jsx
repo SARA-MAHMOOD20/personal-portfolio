@@ -10,7 +10,7 @@ function Letters({ text, delay = 0, className = '' }) {
     <span className={className} aria-label={text} role="text">
       {text.split('').map((ch, i) => (
         <span key={i} className="ltr" style={{ animationDelay: `${delay + i * 0.045}s` }}>
-          {ch === ' ' ? ' ' : ch}
+          {ch === ' ' ? ' ' : ch}
         </span>
       ))}
     </span>
@@ -81,11 +81,10 @@ const S = (i) => ({ height: `${SECTION_H[i]}vh` })
 export default function Overlay() {
   return (
     <div className="w-full text-slate-200" style={{ fontFamily: 'Inter, sans-serif' }}>
-      {/* ============ ZONE 01 · JUPITER — HERO ============ */}
+      {/* ============ HERO ============ */}
       <section style={S(0)} className="relative flex items-center">
         <div className="max-w-6xl mx-auto w-full px-6 md:px-10">
           <div className="max-w-xl">
-            <div className="zone-caption ltr-badge">Zone 01 — Jupiter orbit · 778M km from Sol</div>
             <div className="ltr-badge inline-flex items-center gap-2 font-mono text-xs text-slate-400 border border-slate-400/15 rounded-full px-4 py-1.5 mb-7 bg-[#0c0f22]/60 backdrop-blur">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse" />
               Available for freelance &amp; consulting
@@ -108,7 +107,7 @@ export default function Overlay() {
                 onClick={() => scrollToSection(1)}
                 className="btn-ghost cursor-pointer"
               >
-                Begin the Journey
+                Enter the Experience
               </button>
             </div>
             <div className="flex gap-10 mt-11 hero-sub" style={{ animationDelay: '1.7s' }}>
@@ -121,19 +120,18 @@ export default function Overlay() {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 font-mono text-[10px] tracking-[.3em] uppercase text-slate-500 animate-pulse">
-          scroll to begin
+        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 font-mono text-[10px] tracking-[.3em] uppercase text-slate-600">
+          scroll
           <span className="scroll-line" />
         </div>
       </section>
 
-      {/* ============ ZONE 02 · EVENT HORIZON — ABOUT ============ */}
+      {/* ============ ABOUT ============ */}
       <section style={S(1)} className="relative flex items-center">
         <div className="max-w-6xl mx-auto w-full px-6 md:px-10 grid md:grid-cols-[1.15fr_.85fr] gap-10 items-center">
           <div>
             <Reveal>
-              <div className="zone-caption">Zone 02 — Event horizon</div>
-              <div className="font-mono text-xs text-orange-300 tracking-[.18em] uppercase mb-3">// about</div>
+              <div className="font-mono text-xs text-cyan-400 tracking-[.18em] uppercase mb-3">// about</div>
               <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-tight mb-5">{about.title}</h2>
             </Reveal>
             <Reveal delay={0.12}>
@@ -161,13 +159,12 @@ export default function Overlay() {
         </div>
       </section>
 
-      {/* ============ ZONE 03 · ANDROMEDA — SKILLS ============ */}
+      {/* ============ SKILLS ============ */}
       <section style={S(2)} className="relative flex flex-col items-center justify-start pt-24 md:pt-28">
         <Reveal className="text-center px-6">
-          <div className="zone-caption justify-center flex">Zone 03 — Andromeda galaxy · M31</div>
           <div className="font-mono text-xs text-cyan-400 tracking-[.18em] uppercase mb-3">// skills</div>
           <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-tight mb-3">Two constellations, one engineer</h2>
-          <p className="text-slate-500 text-sm hidden md:block">Drift through the clusters — each glowing node is a tool I ship with.</p>
+          <p className="text-slate-500 text-sm hidden md:block">Drift through the clusters — each node is a tool I ship with.</p>
         </Reveal>
         {/* mobile fallback: chip lists (3D labels hidden on small screens) */}
         <div className="md:hidden mt-8 px-6 w-full max-w-md space-y-5">
@@ -190,14 +187,13 @@ export default function Overlay() {
         </div>
       </section>
 
-      {/* ============ ZONE 04 · THE NETWORK — PROJECTS ============ */}
+      {/* ============ PROJECTS ============ */}
       <section style={S(3)} className="relative flex items-start md:items-center py-20">
         <div className="max-w-6xl mx-auto w-full px-6 md:px-10">
           <Reveal>
-            <div className="zone-caption">Zone 04 — The network</div>
             <div className="font-mono text-xs text-cyan-400 tracking-[.18em] uppercase mb-3">// projects</div>
             <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-tight mb-2">Selected work</h2>
-            <p className="text-slate-500 text-sm mb-10 max-w-lg">Built, tested, shipped — pulsing live in the network behind these panels. Every repo has docs that respect your time.</p>
+            <p className="text-slate-500 text-sm mb-10 max-w-lg">Built, tested, shipped. Every repo has docs that respect your time.</p>
           </Reveal>
           <div className="grid md:grid-cols-2 gap-6">
             {projects.map((p, i) => (
@@ -243,11 +239,10 @@ export default function Overlay() {
         </div>
       </section>
 
-      {/* ============ ZONE 05 · HOME — CONTACT ============ */}
+      {/* ============ CONTACT ============ */}
       <section style={S(4)} className="relative flex items-center justify-center">
         <div className="max-w-2xl mx-auto w-full px-6 text-center">
           <Reveal>
-            <div className="zone-caption justify-center flex">Zone 05 — Home</div>
             <div className="font-mono text-xs text-cyan-400 tracking-[.18em] uppercase mb-3">// contact</div>
             <h2 className="font-display font-bold text-4xl md:text-5xl tracking-tight mb-4">Let&apos;s build something.</h2>
             <p className="text-slate-400 mb-8">

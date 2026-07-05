@@ -22,7 +22,7 @@ export const profile = {
 }
 
 export const about = {
-  title: 'Pulled toward the edge of two revolutions',
+  title: 'Building at the edge of two revolutions',
   paragraphs: [
     "I'm a 2nd-year Computer Science student at FAST NUCES Islamabad who spends most of my time outside lectures shipping real software. I work at the intersection of AI and blockchain — two fields moving fast enough that the best way to learn them is to build in them.",
     "I'm largely self-taught and project-driven: I learn a technology by putting it into production, not by waiting for a course to cover it. I'm constantly experimenting with new AI models the week they drop, stress-testing smart contract patterns, and turning research papers into working prototypes.",

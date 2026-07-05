@@ -34,7 +34,7 @@ function Loader() {
       </div>
       <div className="lbar"><span /></div>
       <div className="font-mono text-[11px] tracking-[.25em] uppercase text-slate-600">
-        plotting course · jupiter → andromeda
+        initializing experience
       </div>
     </div>
   )

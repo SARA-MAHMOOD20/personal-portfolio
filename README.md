@@ -1,11 +1,8 @@
-# Sarah M. — Cosmic Journey Portfolio
+# Sarah M. — 3D Portfolio
 
-Scroll-driven cinematic 3D portfolio built with **React + Vite + React Three Fiber + drei + Tailwind v4**.
-One continuous scene: the camera launches from a shader-banded **Jupiter**, falls into a
-**black hole** (accretion-disk shader, infalling matter, chromatic-aberration warp), emerges
-in **Andromeda** (22k-particle spiral galaxy with labeled skill constellations), and docks at a
-**living blockchain network** (self-assembling blocks with animated data pulses) where the
-project panels float — ending on a calm wide shot for contact.
+Scroll-driven 3D portfolio built with **React + Vite + React Three Fiber + drei + Tailwind v4**.
+The camera flies through a continuous 3D world (neural sphere → orbiting icosahedron → skill
+constellations → self-assembling blockchain → calm contact rings) as you scroll.
 
 ## Run locally
 
@@ -22,7 +19,6 @@ Everything lives in **`src/content.js`** — name, bio, skills, the 5 project ca
 Swap the `YOUR_DEMO_URL` placeholders for real demo links (or set `live: ''` to hide the button).
 
 Colors/fonts: `src/index.css`. Camera path & section heights: `src/layout.js`.
-Shaders (Jupiter bands, accretion disk, glows): `src/shaders.js`.
 
 ## Deploy to Vercel (free)
 
@@ -46,7 +42,6 @@ vercel --prod    # promote to production
 
 ## Performance notes
 
-- Mobile automatically degrades: fewer particles (7k vs 22k galaxy stars), no post-processing,
-  simpler geometry, 2D chip lists instead of 3D constellation labels.
-- All star/galaxy/dust systems are single-draw-call point clouds.
+- Mobile automatically degrades: fewer stars/particles, no bloom post-processing,
+  simpler sphere geometry, 2D chip lists instead of 3D labels.
 - The 3D canvas is lazy-loaded behind the branded loading screen.
